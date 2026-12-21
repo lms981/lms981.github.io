@@ -260,12 +260,12 @@
         <div class="unit-name">deploy-log-monitoring<span class="path">.service</span></div>
         <span class="status active"><span class="sd"></span>personal</span>
       </div>
-      <div class="unit-role"><span class="k">Role=</span>개인 프로젝트, 로그 수집·AI 원인 분석·서버 보안 감시 대시보드 (집 서버 + AWS 운영 중)</div>
+      <div class="unit-role"><span class="k">Role=</span>개인 프로젝트, 로그 수집·AI 원인 분석·서버 보안 감시 대시보드 (집 서버 + AWS 연동)</div>
       <ul class="log">
         <li>Docker/Kubernetes 로그를 Spring Boot로 수집해 Kafka로 버퍼링하고, FastAPI가 임베딩·pgvector 유사 에러 검색과 LLM(Claude·GPT·Gemini·Ollama)으로 원인 분석</li>
         <li>서버 여러 대를 연결(허용 목록 프록시·에이전트 토큰)하고 SSH 공격 판정(MITRE ATT&amp;CK), 위험 설정 점검, 이미지 취약점 검사 구현</li>
         <li>인터넷에 열린 SSH의 비밀번호 대입 공격(약 64만 건)을 분석해 배포 전용 키 방식으로 전환, 시도 약 80% 감소</li>
-        <li>테스트 262개·DB 통합 테스트·CI 보안 검사, 헬스체크 실패 시 자동 롤백, 백업 복구 검증까지 운영 품질 구축</li>
+        <li>테스트 262개·DB 통합 테스트·CI 보안 검사, 헬스체크 실패 시 자동 롤백, 백업 복구 검증까지 품질 관리 체계 구축</li>
       </ul>
 <div class="unit-stack">
         <span class="tag">Spring Boot</span>
