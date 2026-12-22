@@ -288,22 +288,23 @@
         <div class="unit-name">stock-management<span class="path">.service</span></div>
         <span class="status active"><span class="sd"></span>personal</span>
       </div>
-      <div class="unit-role"><span class="k">Role=</span>개인 프로젝트, 주식 포트폴리오 리밸런싱 자동화 시스템</div>
+      <div class="unit-role"><span class="k">Role=</span>개인 프로젝트, 토스·메리츠 실거래 통합 + LLM 자연어 주문 자산관리 앱</div>
       <ul class="log">
-        <li>보유 자산(주식 + KRW/USD 현금)을 통합 관리하고 목표 비중 대비 리밸런싱을 자동 스케줄링(N개월 주기)하는 백엔드 구축</li>
-        <li>리밸런싱 실행 시 매수/매도 종목·수량을 계산해 Slack 웹훅으로 알림 전송</li>
-        <li>Keycloak을 도입해 자체 인증 체계를 구성하고 로그인 화면 테마까지 커스터마이징</li>
-        <li>외부 증권 시세 API를 연동해 보유 여부와 무관하게 임의 종목의 실시간 등락률을 조회하는 기능 구현</li>
+        <li>토스·메리츠 두 증권사 실계좌를 통합 관리하고, 목표 비중 대비 리밸런싱을 자동 스케줄링(N개월 주기)</li>
+        <li>Gemini·Claude·GPT·로컬 Ollama 중 고른 LLM으로 포트폴리오 분석 + "삼성전자 10주 사줘" 같은 자연어 주문 지원</li>
+        <li>자연어 주문은 수량·가격·매수매도·거래소를 LLM 판단 대신 정규식·메리츠 공식 종목정보·실시간 조회로 교차검증</li>
+        <li>Keycloak을 도입해 자체 인증 체계를 구성하고 로그인 화면 테마까지 커스터마이징, k3s로 직접 배포</li>
       </ul>
       <div class="unit-stack">
         <span class="tag">FastAPI</span>
         <span class="tag">React</span>
         <span class="tag">TypeScript</span>
         <span class="tag">Keycloak</span>
-        <span class="tag">Docker</span>
-        <span class="tag">Slack API</span>
+        <span class="tag">k3s</span>
+        <span class="tag">LLM</span>
       </div>
       <div class="unit-stack" style="margin-top:12px;">
+        <a class="btn primary" href="projects/stock-management.html">자세히 보기 →</a>
         <a class="btn ghost" href="https://github.com/lms981/stock-management" target="_blank" rel="noopener">⌥ 레포 보기</a>
       </div>
     </div>
