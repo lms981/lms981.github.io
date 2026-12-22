@@ -375,3 +375,15 @@
 .shot a:hover img{ opacity:.88; }
 .shot figcaption{ padding:10px 14px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim); }
 .shot figcaption b{ color:var(--amber); font-weight:600; margin-right:6px; }
+
+/* 라이트박스 */
+.shot a{ cursor:zoom-in; }
+.lb{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; background:rgba(4,6,9,.92); padding:24px; }
+.lb.open{ display:flex; }
+.lb img{ max-width:100%; max-height:calc(100vh - 90px); border:1px solid var(--border); border-radius:8px; box-shadow:0 10px 50px rgba(0,0,0,.6); }
+.lb-cap{ position:absolute; left:0; right:0; bottom:20px; text-align:center; font-family:var(--mono); font-size:13px; color:var(--text-dim); padding:0 24px; }
+.lb button{ position:absolute; background:rgba(20,26,34,.85); color:var(--text); border:1px solid var(--border); border-radius:8px; font-family:var(--mono); font-size:20px; width:42px; height:42px; cursor:pointer; transition:color .15s,border-color .15s; }
+.lb button:hover{ color:var(--amber); border-color:var(--amber); }
+.lb-x{ top:18px; right:18px; }
+.lb-p{ left:18px; top:50%; transform:translateY(-50%); }
+.lb-n{ right:18px; top:50%; transform:translateY(-50%); }

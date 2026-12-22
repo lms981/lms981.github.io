@@ -60,7 +60,7 @@
       <span class="section-tag">00</span>
       <div>
         <div class="section-title">화면</div>
-        <div class="section-desc"># 조회 전용(viewer) 계정으로 캡처 — IP는 가려지고 민감한 내용은 admin에게만 보입니다. 클릭하면 크게 봅니다</div>
+        <div class="section-desc"># 조회 전용(viewer) 계정으로 캡처 — IP는 가려지고 민감한 내용은 admin에게만 보입니다. 클릭하면 확대됩니다</div>
       </div>
     </div>
     <div class="shots">
@@ -360,6 +360,31 @@
   </section>
 
 </div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button class="lb-x" aria-label="닫기">✕</button>
+  <button class="lb-p" aria-label="이전">‹</button>
+  <img alt="">
+  <button class="lb-n" aria-label="다음">›</button>
+  <div class="lb-cap"></div>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.shot a')), lb=document.getElementById('lb');
+  var img=lb.querySelector('img'), cap=lb.querySelector('.lb-cap'), i=0;
+  function show(n){ i=(n+links.length)%links.length; img.src=links[i].href; img.alt=links[i].querySelector('img').alt;
+    var f=links[i].parentNode.querySelector('figcaption'), t=f.querySelector('b').textContent;
+    cap.textContent=t+' — '+f.textContent.slice(t.length); }
+  function open(n){ show(n); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  links.forEach(function(a,n){ a.addEventListener('click',function(e){ e.preventDefault(); open(n); }); });
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('lb-x')) close(); });
+  lb.querySelector('.lb-p').onclick=function(){ show(i-1); };
+  lb.querySelector('.lb-n').onclick=function(){ show(i+1); };
+  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') show(i-1); else if(e.key==='ArrowRight') show(i+1); });
+})();
+</script>
 
 <footer>이민성 — Backend Engineer · Built &amp; deployed via GitHub Pages</footer>
 
